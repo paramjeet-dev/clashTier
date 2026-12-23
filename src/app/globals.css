@@ -1,0 +1,7 @@
+@import "tailwindcss";
+@theme {
+  --color-bg: #131a2e; --color-panel: #1b2440; --color-line: #2e3a5f; --color-ink: #eef1fa;
+  --color-muted: #9aa6c8; --color-gold: #f2b84b; --color-sky: #8fd3ff; --color-coral: #ff9d7a;
+  --font-sans: "Barlow", system-ui, sans-serif; --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+}
+body { background: var(--color-bg); color: var(--color-ink); font-family: var(--font-sans); }

@@ -1,14 +1,13 @@
-export const BUCKETS: { p: number; g: number; n: number };
-export const ROW: string[]; export const MEMBER: string[]; export const WEEK: number;
-export function fnv1a(s: string): number; export function bucket(key: string, n: number): number;
-export function normName(s: unknown): string; export function hex(s: string): string; export function cleanTag(t: string): string;
-export function getJson(base: string, path: string, o?: { optional?: boolean }): Promise<any>;
+/* eslint-disable @typescript-eslint/no-explicit-any */
+export function tierName(t: number): string;
+export function real(o: any, k: string): number | null;
 export function loadManifest(base: string): Promise<any>;
 export function getPlayer(base: string, m: any, tag: string): Promise<any>;
-export function getGroup(base: string, m: any, season: number | string, grp: string): Promise<any>;
-export function getSeasonOverview(base: string, m: any, id: number | string): Promise<any>;
+export function getGroup(base: string, m: any, season: any, grp: string): Promise<any>;
+export function getSeasonOverview(base: string, m: any, id: any): Promise<any> | null;
 export function searchNames(base: string, m: any, q: string, limit?: number): Promise<any[]>;
-export const HIST: string[]; export function unhist(a: any[]): any;
-export const RACE_BUCKETS: number; export function packBattles(rows: any[][]): any; export function unpackBattles(o: any): any[];
+export function getBattles(base: string, m: any, season: any, grp: string): Promise<any[] | null>;
+export function raceSeries(b: any[]): Map<string, [number, number][]>;
+export function getRivals(base: string, m: any, tag: string, seasons: any[]): Promise<any[]>;
 export function getHours(base: string, m: any, tag: string): Promise<{ total: number[]; seasons: number }>;
-export function tierName(t: number): string;
+export function getClan(base: string, m: any, tag: string, season?: any): Promise<any>;

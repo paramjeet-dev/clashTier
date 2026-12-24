@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { getRivals } from "@/lib/data/lib.js";
 import { BASE, manifest, namesFor } from "@/lib/api";
+import { Spinner } from "./Spinner";
 import { Button, H2, Note, PlayerLink, Table } from "./ui";
 
 export function Rivals({ tag, seasons }: { tag: string; seasons: any[] }) {
@@ -14,8 +15,8 @@ export function Rivals({ tag, seasons }: { tag: string; seasons: any[] }) {
       set({ list, names: await namesFor(m, list.map((r) => r.tag)) });
     } catch { set({ error: true }); }
   };
-  if (!state.list) return <><Button disabled={state.busy} onClick={load}>{state.busy ? "Loading…" : "Show rivals"}</Button>{state.error && <Note>Could not load rivals. Try again.</Note>}</>;
-  return <><H2>Rivals</H2>{state.list.length
+  if (!state.list) return <section className="card p-4"><h2 className="font-display text-2xl font-bold">Players you keep meeting</h2><p className="text-muted">Opponents you attacked, or who attacked you, in your ranked groups over recent seasons.</p><Button disabled={state.busy} onClick={load}>{state.busy ? <span className="flex items-center gap-2"><Spinner /> Finding rivals…</span> : "Find them"}</Button>{state.error && <Note>Could not load them. Try again.</Note>}</section>;
+  return <><H2>Players you keep meeting</H2>{state.list.length
     ? <Table head={["Player", "Seasons", "Your attacks", "Their attacks"]} rows={state.list.map((r) => [<PlayerLink key="p" tag={r.tag} name={state.names?.[r.tag]} />, r.seasons, `${r.attacks} (${r.starsFor}★)`, `${r.defenses} (${r.starsAgainst}★)`])} />
     : <Note>No head-to-head battles in recent seasons.</Note>}</>;
 }

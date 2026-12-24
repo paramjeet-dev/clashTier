@@ -5,7 +5,8 @@ import { useState } from "react";
 import { getBattles, getGroup, raceSeries, real, tierName } from "@/lib/data/lib.js";
 import { BASE, namesFor, useData } from "@/lib/api";
 import { RaceChart } from "@/components/RaceChart";
-import { Button, Note, PlayerLink, Query, Status, Table, Title } from "@/components/ui";
+import { Spinner } from "@/components/Spinner";
+import { Skeleton, Button, Note, PlayerLink, Query, Status, Table, Title } from "@/components/ui";
 
 function Group({ season, id }: { season: string; id: string }) {
   const { data, error } = useData(`${season}/${id}`, async (m) => {
@@ -26,7 +27,7 @@ function Group({ season, id }: { season: string; id: string }) {
     <>
       <Title>{tierName(g.t)} group</Title>
       <Note>Season of {g.season.date}. {g.grp}. {pn ? `Top ${pn} promoted` : "Promotion count unknown"}{dn ? `, bottom ${dn} demoted.` : "."}</Note>
-      {race.series ? <RaceChart g={g} series={race.series} names={names} /> : <><Button onClick={show} disabled={race.msg === "Loading…"}>Show trophy race</Button>{race.msg && <Note>{race.msg}</Note>}</>}
+      {race.series ? <RaceChart g={g} series={race.series} names={names} /> : <><Button onClick={show} disabled={race.msg === "Loading…"}>Show trophy race</Button>{race.msg === "Loading…" ? <div role="status" className="mt-3"><p className="flex items-center gap-2 text-muted"><Spinner /> Rebuilding the race…</p><Skeleton className="mt-2 h-64" /></div> : race.msg && <Note>{race.msg}</Note>}</>}
       <div className="mt-6"><Table head={["Player", "Trophies", "Avg stars", "3-star rate"]} rows={g.members.map((x: any) => {
         const three = real(x, "three_star");
         return [

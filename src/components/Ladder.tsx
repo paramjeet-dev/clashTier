@@ -1,25 +1,35 @@
 import { tierName } from "@/lib/data/lib.js";
 import { promotedOut, WEEK, type Season } from "@/lib/types";
 
+/** One column per recorded week. Missing weeks become a short labelled break instead of empty space. */
 export function Ladder({ seasons }: { seasons: Season[] }) {
-  const out = seasons.filter((s) => promotedOut(s, seasons));
-  const tiers = [...seasons.map((s) => s.tier), ...(out.length ? [34] : [])], lo = Math.min(...tiers), hi = Math.max(Math.max(...tiers), lo + 1);
-  const first = seasons[0].season, span = Math.max(WEEK, seasons[seasons.length - 1].season - first + (out.length ? WEEK : 0));
-  const at = (t: number) => 84 + ((t - first) / span) * 260, x = (s: Season) => at(s.season), y = (t: number) => 180 - ((t - lo) / (hi - lo)) * 160;
+  const tiers = seasons.map((s) => s.tier), out = seasons.filter((s) => promotedOut(s, seasons));
+  const lo = Math.min(...tiers), hi = Math.max(...tiers, lo + 1, ...(out.length ? [34] : []));
+  let col = 0;
+  const points = seasons.map((s, i) => {
+    const gap = i ? Math.round((s.season - seasons[i - 1].season) / WEEK) - 1 : 0;
+    if (i) col += gap > 0 ? 2 : 1;
+    return { s, gap, x: 100 + col * 52 };
+  });
+  const width = 100 + col * 52 + 80, y = (t: number) => 20 + ((hi - t) / (hi - lo)) * 160;
   return (
-    <svg viewBox="0 0 350 212" className="w-full" role="img" aria-label="Tier by season">
-      {Array.from({ length: hi - lo + 1 }, (_, i) => lo + i).map((t) => (
-        <g key={t}><line x1="72" x2="350" y1={y(t)} y2={y(t)} className="stroke-line" /><text x="0" y={y(t) + 4} fontSize="11" className="fill-muted">{tierName(t)}</text></g>
-      ))}
-      {/* a missed week breaks the line */}
-      {seasons.slice(1).map((s, i) => s.season - seasons[i].season === WEEK && <path key={s.season} d={`M${x(seasons[i])} ${y(seasons[i].tier)}H${x(s)}V${y(s.tier)}`} fill="none" strokeWidth="4" className="stroke-gold" />)}
-      {seasons.map((s) => <circle key={s.season} cx={x(s)} cy={y(s.tier)} r="4" className="fill-gold"><title>{`${s.date}: ${tierName(s.tier)}`}</title></circle>)}
-      {out.map((s) => (
-        <g key={s.season}><path d={`M${x(s)} ${y(33)}V${y(34)}H${at(s.season + WEEK)}`} fill="none" strokeWidth="3" strokeDasharray="5 4" className="stroke-gold" />
-          <circle cx={at(s.season + WEEK)} cy={y(34)} r="4" className="fill-bg stroke-gold" strokeWidth="2"><title>Promoted to Legend III after this season (not tracked)</title></circle></g>
-      ))}
-      <text x="84" y="208" fontSize="11" className="fill-muted">{seasons[0].date}</text>
-      <text x="344" y="208" fontSize="11" textAnchor="end" className="fill-muted">{seasons[seasons.length - 1].date}</text>
-    </svg>
+    <div className="overflow-x-auto">
+      <svg width={width} height="215" role="img" aria-label="Tier in each recorded week">
+        {Array.from({ length: hi - lo + 1 }, (_, i) => lo + i).map((t) => <g key={t}><line x1="80" x2={width} y1={y(t)} y2={y(t)} className="stroke-line" /><text x="0" y={y(t) + 4} fontSize="11" className="fill-muted">{tierName(t)}</text></g>)}
+        {points.map(({ s, gap, x }, i) => {
+          const p = points[i - 1], move = p && !gap ? s.tier - p.s.tier : 0;
+          return (
+            <g key={s.season}>
+              {p && <path d={gap > 0 ? `M${p.x} ${y(p.s.tier)}L${x} ${y(s.tier)}` : `M${p.x} ${y(p.s.tier)}H${x}V${y(s.tier)}`} fill="none" strokeWidth={gap > 0 ? 1.5 : 3} strokeDasharray={gap > 0 ? "3 5" : undefined} className={gap > 0 ? "stroke-muted" : "stroke-accent"} />}
+              {gap > 0 && <text x={(p.x + x) / 2} y="196" fontSize="10" textAnchor="middle" className="fill-muted">{gap} wk gap</text>}
+              {move ? <text x={x} y={y(s.tier) - 9} fontSize="15" textAnchor="middle" className={move > 0 ? "fill-up" : "fill-down"}>{move > 0 ? "▲" : "▼"}</text> : null}
+              <circle cx={x} cy={y(s.tier)} r="5" className="fill-accent"><title>{`${s.date}: ${tierName(s.tier)}${s.rank ? `, rank ${s.rank}` : ""}`}</title></circle>
+              <text x={x} y="211" fontSize="10" textAnchor="middle" className="fill-muted">{s.date.slice(5)}</text>
+              {promotedOut(s, seasons) && <text x={x + 14} y={y(34) + 5} fontSize="15" className="fill-up">▲<title>Promoted to Legend III (not tracked)</title></text>}
+            </g>
+          );
+        })}
+      </svg>
+    </div>
   );
 }

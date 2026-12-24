@@ -8,7 +8,7 @@ export default function About() {
       <H2>What is covered</H2>
       <Note>Titan 26 to Electro 33. Legend leagues are not tracked yet. Older seasons show final standings only, and data updates weekly.</Note>
       <H2>How accurate it is</H2>
-      <Note>Figures come from collected battle logs, so some seasons are incomplete. Promotion to Legend III is inferred from final rank.</Note>
+      <Note>Figures come from collected battle logs, so some seasons are incomplete. Promotion and demotion places are a percentage of the group’s size. Promotion to Legend III is inferred from final rank.</Note>
       <Note>This site is not affiliated with or endorsed by Supercell.</Note>
     </div>
   );

@@ -12,9 +12,12 @@ export function Nav() {
     try { localStorage.setItem("theme", root.dataset.theme); } catch {}
   };
   return (
-    <nav className="flex items-center gap-4">
-      {LINKS.map(([href, label]) => <Link key={href} href={href} aria-current={path === href ? "page" : undefined} className={`py-2 ${path === href ? "font-semibold text-gold" : "text-sky"}`}>{label}</Link>)}
-      <button onClick={toggle} aria-label="Switch between light and dark" className="h-11 w-11 rounded-lg border border-line text-lg">◐</button>
-    </nav>
+    <header className="sticky top-0 z-10 flex items-center gap-2 border-b border-line bg-panel px-4 py-2 lg:h-screen lg:w-56 lg:flex-col lg:items-stretch lg:border-b-0 lg:border-r lg:py-5">
+      <Link href="/" className="mr-auto font-display text-2xl font-bold lg:mr-0 lg:mb-5 lg:px-3">clashTier</Link>
+      <nav className="flex gap-1 lg:flex-col">
+        {LINKS.map(([href, label]) => <Link key={href} href={href} aria-current={path === href ? "page" : undefined} className={`rounded-lg px-3 py-2 ${path === href ? "bg-accent font-semibold text-white" : "text-muted hover:text-ink"}`}>{label}</Link>)}
+      </nav>
+      <button onClick={toggle} aria-label="Switch between light and dark" className="h-10 w-10 rounded-lg border border-line lg:mt-auto">◐</button>
+    </header>
   );
 }

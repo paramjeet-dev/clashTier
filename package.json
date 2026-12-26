@@ -11,13 +11,15 @@
     "@base-ui/react": "^1.10.0",
     "@hugeicons/core-free-icons": "^4.5.1",
     "@hugeicons/react": "^1.1.11",
+    "clashofclans.js": "^5.1.21",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "next": "15.5.31",
     "react": "19.1.0",
     "react-dom": "19.1.0",
     "shadcn": "^4.24.1",
-    "tw-animate-css": "^1.5.0"
+    "tw-animate-css": "^1.5.0",
+    "undici": "file:./shims/undici"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
@@ -26,5 +28,8 @@
     "@types/react-dom": "^19",
     "tailwindcss": "^4",
     "typescript": "^5"
+  },
+  "overrides": {
+    "undici": "$undici"
   }
 }
